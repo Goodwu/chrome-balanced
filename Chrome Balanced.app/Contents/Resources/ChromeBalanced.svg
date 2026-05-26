@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="banner" x1="220" y1="746" x2="842" y2="908" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.68"/>
+      <stop offset="0.55" stop-color="#f8fafc" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#e0f2fe" stop-opacity="0.64"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="244" y1="748" x2="814" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbeafe" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#bfdbfe" stop-opacity="0.72"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#020617" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <image href="ChromeOriginalBase.png" x="0" y="0" width="1024" height="1024" image-rendering="auto"/>
+
+  <g filter="url(#shadow)">
+    <rect x="144" y="742" width="736" height="142" rx="71" fill="url(#banner)"/>
+    <rect x="161" y="759" width="702" height="108" rx="54" fill="none" stroke="url(#edge)" stroke-width="8"/>
+  </g>
+
+  <text x="512" y="845"
+        font-family="Avenir Next, Helvetica Neue, Arial, sans-serif"
+        font-size="104"
+        font-weight="800"
+        letter-spacing="-1"
+        text-anchor="middle"
+        fill="#082f6f"
+        stroke="#f8fafc"
+        stroke-width="1.5"
+        paint-order="stroke">Balanced</text>
+</svg>

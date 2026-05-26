@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CHROME_APP="/Applications/Google Chrome.app"
+PROFILE_DIR="${CHROME_BALANCED_PROFILE:-$HOME/.config/chrome-balanced/profile}"
+RENDERER_LIMIT="${CHROME_BALANCED_RENDERERS:-2}"
+APP_BIN="${BASH_SOURCE[0]}"
+
+mkdir -p "$PROFILE_DIR"
+
+if [[ ! -d "$CHROME_APP" ]]; then
+  osascript -e 'display alert "Google Chrome is not installed" message "Install Google Chrome in /Applications, then reopen Chrome Balanced." as critical' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+mkdir -p "$HOME/bin"
+ln -sf "$APP_BIN" "$HOME/bin/chrome-balanced" 2>/dev/null || true
+if [[ -d /usr/local/bin && -w /usr/local/bin ]]; then
+  ln -sf "$APP_BIN" /usr/local/bin/chrome-balanced 2>/dev/null || true
+elif [[ -d /opt/homebrew/bin && -w /opt/homebrew/bin ]]; then
+  ln -sf "$APP_BIN" /opt/homebrew/bin/chrome-balanced 2>/dev/null || true
+fi
+
+args=(
+  --user-data-dir="$PROFILE_DIR"
+  --no-first-run
+  --no-default-browser-check
+  --disable-background-mode
+  --disable-notifications
+  --process-per-site
+  --renderer-process-limit="$RENDERER_LIMIT"
+  --enable-features=HighEfficiencyModeAvailable
+  --force-fieldtrials=MemorySaver/Enabled
+)
+
+if [[ "${CHROME_BALANCED_DISABLE_GPU:-0}" == "1" ]]; then
+  args+=(--disable-gpu)
+fi
+
+if [[ "${CHROME_BALANCED_NO_IMAGES:-0}" == "1" ]]; then
+  args+=(--blink-settings=imagesEnabled=false)
+fi
+
+open -na "$CHROME_APP" --args "${args[@]}" "$@"
